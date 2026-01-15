@@ -21,30 +21,40 @@ Checksums are **optional verification**, not required for operation.
 
 ## How to Update Checksums
 
-### Method 1: Update Specific Versions (Recommended)
+### Method 1: Fetch from MySQL CDN (Recommended - Fast)
 
-Update only the versions you care about:
+MySQL provides `.md5` files on their CDN. This method is **fast** and uses minimal bandwidth:
 
 ```bash
-# Update checksums for MySQL 8.4.7 only (~800 MB download)
-./scripts/update_checksums.py 8.4.7
+# Update checksums for MySQL 8.4.7 only (~1-2 seconds, <1 KB bandwidth)
+./scripts/fetch_checksums_from_web.py 8.4.7
 
 # Update multiple versions
-./scripts/update_checksums.py 8.4.7 8.0.41
+./scripts/fetch_checksums_from_web.py 8.4.7 8.0.41
 
-# This downloads the tarballs, calculates MD5, and updates the JSON
+# Update all TBD checksums (takes ~1-2 minutes)
+./scripts/fetch_checksums_from_web.py --all
+```
+
+**Benefits:**
+- Very fast (~1-2 seconds per version)
+- Minimal bandwidth (<1 KB per file)
+- Fetches checksums and file sizes automatically
+- Downloads tiny .md5 files instead of full tarballs
+
+### Method 2: Download and Calculate (Slow - Not Recommended)
+
+```bash
+# WARNING: This downloads ~800 MB per version
+./scripts/update_checksums.py 8.4.7
+
+# WARNING: This downloads ~10-13 GB and takes hours
+./scripts/update_checksums.py --all
 ```
 
 **Download sizes per version (approximate):**
 - MySQL Server: ~180-250 MB per platform
 - Total per version: ~800 MB - 1 GB (4 platforms)
-
-### Method 2: Update All Checksums (Slow - Not Recommended)
-
-```bash
-# WARNING: This downloads ~10-13 GB and takes hours
-./scripts/update_checksums.py --all
-```
 
 ### Method 3: Manual Update from MySQL Website
 
@@ -97,8 +107,10 @@ This verifies all URLs are accessible but doesn't download files or update check
 | Action | Time | Bandwidth | Disk Space |
 |--------|------|-----------|------------|
 | Check URLs | ~30 seconds | <1 MB | None |
-| Update 1 version | ~5-10 minutes | ~800 MB | Temporary |
-| Update all (62 entries) | ~2-4 hours | ~10-13 GB | Temporary |
+| Fetch checksums (CDN) | ~1-2 seconds/version | <1 KB/version | None |
+| Fetch all checksums (62 entries) | ~1-2 minutes | ~62 KB | None |
+| Download & calculate 1 version | ~5-10 minutes | ~800 MB | Temporary |
+| Download all (62 entries) | ~2-4 hours | ~10-13 GB | Temporary |
 
 ## Recommended Approach
 
@@ -108,13 +120,18 @@ This verifies all URLs are accessible but doesn't download files or update check
 3. Optionally verify checksums after download if needed
 
 **For security-conscious users:**
-1. Update checksums for versions you'll actually use:
+1. Update checksums for versions you'll actually use (fast method):
    ```bash
-   ./scripts/update_checksums.py 8.4.7  # Latest 8.4 LTS
-   ./scripts/update_checksums.py 8.0.41 # Latest 8.0
+   ./scripts/fetch_checksums_from_web.py 8.4.7  # Latest 8.4 LTS (~1-2 seconds)
+   ./scripts/fetch_checksums_from_web.py 8.0.41 # Latest 8.0 (~1-2 seconds)
    ```
 
-2. Or manually add checksums from MySQL's website (no downloads needed)
+2. Or update all checksums at once (still fast):
+   ```bash
+   ./scripts/fetch_checksums_from_web.py --all  # All versions (~1-2 minutes)
+   ```
+
+3. Or manually add checksums from MySQL's website (no downloads needed)
 
 ## Checksum Verification After Download
 
