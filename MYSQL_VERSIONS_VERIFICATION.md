@@ -66,9 +66,41 @@ location: https://cdn.mysql.com//Downloads/MySQL-8.4/mysql-8.4.7-linux-glibc2.28
 
 ## Platform Availability
 
-All versions are expected to be available for the following platforms:
-- **macOS:** arm64, x86_64
+### Complete Platform Matrix
+
+Most versions are available for the following platforms:
+- **macOS:** arm64, x86_64 (see exceptions below)
 - **Linux:** x86_64 (amd64), aarch64 (arm64)
+
+### macOS Version Mapping
+
+MySQL tarballs use different macOS version numbers in their filenames:
+
+| MySQL Version | macOS Version | Status |
+|---------------|---------------|--------|
+| 8.0.35 | macos13 | ✅ Available |
+| 8.0.36 | macos14 | ✅ Available |
+| 8.0.37 | macos14 | ✅ Available |
+| 8.0.38 | N/A | ⚠️ **Linux only - no macOS build** |
+| 8.0.39 | macos14 | ✅ Available |
+| 8.0.40 | macos14 | ✅ Available |
+| 8.0.41 | macos15 | ✅ Available |
+| 8.4.0 | macos14 | ✅ Available |
+| 8.4.1 | N/A | ⚠️ **Linux only - no macOS build** |
+| 8.4.2 | macos14 | ✅ Available |
+| 8.4.3 | macos14 | ✅ Available |
+| 8.4.4 | macos15 | ✅ Available |
+| 8.4.5 | macos15 | ✅ Available |
+| 8.4.6 | macos15 | ✅ Available |
+| 8.4.7 | macos15 | ✅ Available |
+
+### Versions Without macOS Builds
+
+**Important:** The following versions do not have macOS builds and are Linux-only:
+- **MySQL 8.0.38** - Only x86_64 and aarch64 Linux builds available
+- **MySQL 8.4.1** - Only x86_64 and aarch64 Linux builds available
+
+These entries have been correctly configured in `tarball_list.json` with only Linux platform entries.
 
 The URL patterns in `tarball_list.json` follow MySQL's standard download structure and all tested samples successfully redirect to the CDN.
 
